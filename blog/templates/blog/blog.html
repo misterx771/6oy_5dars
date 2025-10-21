@@ -1,0 +1,49 @@
+{% extends "blog/base.html" %}
+
+{% load static %}
+
+{% block data %}
+
+<!-- Single Blog Area -->
+        {% for blog in blogs %}
+                    <div class="single-blog-area mb-50">
+                        <!-- Post Thumbnail -->
+                        <div class="blog-post-thumbnail">
+                            <img src="{{blog.image.url}}" alt="">
+                        </div>
+                        <!-- Post Content -->
+                        <div class="post-content">
+                            <!-- Date -->
+                            <div class="post-date">
+                                <a href="#">{{blog.create_at}}</a>
+                            </div>
+                            <!-- Headline -->
+                            <a href="#" class="headline">{{blog.title}}</a>
+                            <!-- Post Meta -->
+                            <div class="post-meta">
+                                <p>By <a href="#">Admin</a> | in <a href="#">{{blog.category.name}}</a> | <a href="#">2 Comments</a></p>
+                            </div>
+                            <p>{{blog.desc}}</p>
+                            <!-- Read More btn -->
+                            <a href="/blog/{{blog.id}}/" class="btn south-btn">Read More</a>
+                        </div>
+                    </div>
+                <div class="row">
+                    <div class="col-12">
+        {% endfor %}
+                        <!-- Pagination -->
+                        <div class="south-pagination mt-100 d-flex">
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination">
+                                    <li class="page-item"><a class="page-link active" href="#">01</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">02</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">03</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+    <!-- ##### Header Area End ##### -->
+
+{% endblock data %}

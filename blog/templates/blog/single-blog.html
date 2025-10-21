@@ -1,0 +1,111 @@
+{% extends "blog/base.html" %}
+
+{% load static %}
+
+{% block data %}
+                <div></div>
+                    <div class="single-blog-area">
+                    <!-- Post Thumbnail -->
+                    <div class="blog-post-thumbnail">
+                        <img src="{% static 'img/blog-img/blog3.jpg' %}" alt="">
+                    </div>
+                    <!-- Post Content -->
+                    <div class="post-content">
+                        <!-- Date -->
+                        <div class="post-date">
+                            <a href="#">{{blog.create_at}}</a>
+                        </div>
+                        <!-- Headline -->
+                        <a href="#" class="headline">{{blog.title}}</a>
+                        <!-- Post Meta -->
+                        <div class="post-meta">
+                            <p>By <a href="#">Admin</a> | in <a href="#">{{blog.category.name}}</a> | <a href="#">2 Comments</a></p>
+                        </div>
+                        <p>{{ blog.desc|slice:":200" }}</p>
+                        <img class="mb-50" src="{% static 'img/bg-img/hero3.jpg' %}" alt="">
+                        <p>{{ blog.desc|slice:":200" }}</p>
+                    </div>
+                </div>
+
+                    <div class="comments-area">
+                        <h5>4 Comments</h5>
+                        <ol>
+                            <!-- Single Comment Area -->
+                            <li class="single_comment_area">
+                                <div class="comment-wrapper d-flex">
+                                    <!-- Comment Meta -->
+                                    <div class="comment-author">
+                                        <img src="{% static 'img/blog-img/c-1.jpg' %}" alt="">
+                                    </div>
+                                    <!-- Comment Content -->
+                                    <div class="comment-content">
+                                        <div class="comment-meta">
+                                            <a href="#" class="comment-author-name">Maria Williams</a> |
+                                            <a href="#" class="comment-date">Jan 29, 2018</a> |
+                                            <a href="#" class="comment-reply">Reply</a>
+                                        </div>
+                                        <p>Consectetur adipiscing elit. Praesent vel tortor facilisis, volutpat nulla placerat, tincidunt mi. Nullam vel orci dui. Su spendisse sit amet laoreet neque. Fusce sagittis suscipit sem a consequat.</p>
+                                    </div>
+                                </div>
+                                <ol class="children">
+                                    <li class="single_comment_area">
+                                        <div class="comment-wrapper d-flex">
+                                            <!-- Comment Meta -->
+                                            <div class="comment-author">
+                                                <img src="{% static 'img/blog-img/c-2.jpg' %}" alt="">
+                                            </div>
+                                            <!-- Comment Content -->
+                                            <div class="comment-content">
+                                                <div class="comment-meta">
+                                                    <a href="#" class="comment-author-name">Maria Williams</a> |
+                                                    <a href="#" class="comment-date">Jan 29, 2018</a> |
+                                                    <a href="#" class="comment-reply">Reply</a>
+                                                </div>
+                                                <p>Consectetur adipiscing elit. Praesent vel tortor facilisis, volutpat nulla placerat, tincidunt mi. Nullam vel orci dui. Su spendisse sit amet laoreet neque. Fusce sagittis suscipit sem a consequat.</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li class="single_comment_area">
+                                <div class="comment-wrapper d-flex">
+                                    <!-- Comment Meta -->
+                                    <div class="comment-author">
+                                        <img src="{% static 'img/blog-img/c-3.jpg' %}" alt="">
+                                    </div>
+                                    <!-- Comment Content -->
+                                    <div class="comment-content">
+                                        <div class="comment-meta">
+                                            <a href="#" class="comment-author-name">Maria Williams</a> |
+                                            <a href="#" class="comment-date">Jan 29, 2018</a> |
+                                            <a href="#" class="comment-reply">Reply</a>
+                                        </div>
+                                        <p>Consectetur adipiscing elit. Praesent vel tortor facilisis, volutpat nulla placerat, tincidunt mi. Nullam vel orci dui. Su spendisse sit amet laoreet neque. Fusce sagittis suscipit sem a consequat.</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Leave A Comment -->
+                    <div class="leave-comment-area mt-70 clearfix">
+                        <div class="comment-form">
+                            <h5>Leave a reply</h5>
+
+                            <!-- Comment Form -->
+                            <form action="#" method="post">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="contact-name" placeholder="Name">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" id="contact-email" placeholder="Email">
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" name="message" id="message" cols="30" rows="10" placeholder="Message"></textarea>
+                                </div>
+                                <button type="submit" class="btn south-btn">Submit Reply</button>
+                            </form>
+                        </div>
+                    </div>
+
+{% endblock data %}
